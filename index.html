@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fexxie Pictures - Professional Photography Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo" onclick="showPage('home')"><i class="fas fa-camera"></i> Fexxie Pictures</a>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')" class="active">Home</a></li>
+                <li><a onclick="showPage('services')">Services</a></li>
+                <li><a onclick="showPage('about')">About</a></li>
+                <li><a onclick="showPage('contact')">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="video-background">
+                <video autoplay muted loop playsinline poster="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><rect fill='%23111' width='1200' height='800'/><g fill='%23333'><circle cx='300' cy='200' r='50'/><circle cx='900' cy='400' r='80'/><circle cx='600' cy='600' r='60'/></g></svg>">
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-photographer-filming-with-camera-40809-large.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <h1>Fexxie Pictures</h1>
+                <p>Capturing Life's Most Precious Moments</p>
+                <a href="#" class="cta-button" onclick="showPage('services')">Explore Our Services</a>
+            </div>
+            <div class="scroll-indicator" onclick="showPage('services')">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+     <div id="services" class="page">
+        <div class="services-container">
+            <h1 class="page-title">Our Photography Services</h1>
+            <p class="page-subtitle">Professional photography services tailored to capture your most precious moments with artistry and precision</p>
+
+            <!-- Studio Photography -->
+            <div class="service-category">
+                <div class="service-header">
+                    <h2>Studio Photography</h2>
+                    <p>Professional studio sessions with controlled lighting and custom backdrops for perfect portraits.</p>
+                    <div class="service-price">Starting from $250</div>
+                </div>
+                
+                <div class="image-slider" id="studio-slider">
+                    <div class="slider-container">
+                        <div class="slide">
+                            <i class="fas fa-camera"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Professional Portraits</div>
+                                <div class="slide-description">Crisp, clean portraits with perfect studio lighting</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-lightbulb"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Lighting Control</div>
+                                <div class="slide-description">Perfectly controlled lighting for flawless results</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-paint-roller"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Custom Backdrops</div>
+                                <div class="slide-description">Variety of backdrops to match your style</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-user-tie"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Professional Headshots</div>
+                                <div class="slide-description">Corporate and professional headshots</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-nav prev" onclick="changeSlide('studio-slider', -1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-nav next" onclick="changeSlide('studio-slider', 1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                
+                <div class="slider-dots" id="studio-dots"></div>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-cloud-sun"></i></div>
+                            <h3>Controlled Environment</h3>
+                            <p>Perfect conditions regardless of weather or time of day</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-couch"></i></div>
+                            <h3>Comfortable Setting</h3>
+                            <p>Relaxed atmosphere with all amenities provided</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-tshirt"></i></div>
+                            <h3>Wardrobe Options</h3>
+                            <p>Access to our selection of professional outfits</p>
+                        </div>
+                    </div>
+                    <button class="cta-button book-service-btn" onclick="openBookingModal('Studio Photography')">Book Studio Session</button>
+                </div>
+            </div>
+
+            <!-- Wedding Photography -->
+            <div class="service-category">
+                <div class="service-header">
+                    <h2>Wedding Photography</h2>
+                    <p>Capture your special day with elegant, timeless photography that tells your love story beautifully.</p>
+                    <div class="service-price">Starting from $1,200</div>
+                </div>
+                
+                <div class="image-slider" id="wedding-slider">
+                    <div class="slider-container">
+                        <div class="slide">
+                            <i class="fas fa-ring"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Ceremony Moments</div>
+                                <div class="slide-description">Capturing the sacred moments of your wedding ceremony</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-heart"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Vows & Rings</div>
+                                <div class="slide-description">The precious moment of exchanging vows and rings</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-glass-cheers"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Reception Joy</div>
+                                <div class="slide-description">Dancing and celebration with family and friends</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-kiss-wink-heart"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Romantic Portraits</div>
+                                <div class="slide-description">Intimate couple portraits in beautiful settings</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-nav prev" onclick="changeSlide('wedding-slider', -1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-nav next" onclick="changeSlide('wedding-slider', 1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                
+                <div class="slider-dots" id="wedding-dots"></div>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-calendar-day"></i></div>
+                            <h3>Full Day Coverage</h3>
+                            <p>Complete wedding day photography from preparation to reception</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-paint-brush"></i></div>
+                            <h3>Professional Editing</h3>
+                            <p>Expert photo editing and enhancement for stunning results</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-cloud"></i></div>
+                            <h3>Online Gallery</h3>
+                            <p>Private online gallery for easy sharing with family and friends</p>
+                        </div>
+                    </div>
+                    <button class="cta-button book-service-btn" onclick="openBookingModal('Wedding Photography')">Book Wedding Photography</button>
+                </div>
+            </div>
+
+            <!-- Outdoor Photography -->
+            <div class="service-category">
+                <div class="service-header">
+                    <h2>Outdoor Photography</h2>
+                    <p>Beautiful natural light photography in scenic locations for stunning outdoor portraits.</p>
+                    <div class="service-price">Starting from $350</div>
+                </div>
+                
+                <div class="image-slider" id="outdoor-slider">
+                    <div class="slider-container">
+                        <div class="slide">
+                            <i class="fas fa-mountain"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Scenic Landscapes</div>
+                                <div class="slide-description">Breathtaking backgrounds for your portraits</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-sun"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Golden Hour</div>
+                                <div class="slide-description">Magical lighting during sunrise and sunset</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-tree"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Natural Settings</div>
+                                <div class="slide-description">Forests, parks, and natural environments</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-city"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Urban Landscapes</div>
+                                <div class="slide-description">Cityscapes and architectural backgrounds</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-nav prev" onclick="changeSlide('outdoor-slider', -1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-nav next" onclick="changeSlide('outdoor-slider', 1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                
+                <div class="slider-dots" id="outdoor-dots"></div>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+                            <h3>Location Scouting</h3>
+                            <p>We find the perfect outdoor settings for your photoshoot</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-sun"></i></div>
+                            <h3>Natural Lighting</h3>
+                            <p>Beautiful natural light for soft, flattering portraits</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-wind"></i></div>
+                            <h3>Weather Planning</h3>
+                            <p>Flexible scheduling to accommodate weather conditions</p>
+                        </div>
+                    </div>
+                    <button class="cta-button book-service-btn" onclick="openBookingModal('Outdoor Photography')">Book Outdoor Session</button>
+                </div>
+            </div>
+
+            <!-- Beach Photography -->
+            <div class="service-category">
+                <div class="service-header">
+                    <h2>Beach & Picnic Photography</h2>
+                    <p>Sunny, relaxed sessions at beautiful beach locations or scenic picnic spots.</p>
+                    <div class="service-price">Starting from $400</div>
+                </div>
+                
+                <div class="image-slider" id="beach-slider">
+                    <div class="slider-container">
+                        <div class="slide">
+                            <i class="fas fa-umbrella-beach"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Sunset Beaches</div>
+                                <div class="slide-description">Breathtaking beach photos at golden hour</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-water"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Ocean Waves</div>
+                                <div class="slide-description">Dynamic photos with ocean backgrounds</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-basketball-ball"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Beach Activities</div>
+                                <div class="slide-description">Candid shots of beach fun and games</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-wine-bottle"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Picnic Settings</div>
+                                <div class="slide-description">Charming picnic setups in beautiful locations</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-nav prev" onclick="changeSlide('beach-slider', -1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-nav next" onclick="changeSlide('beach-slider', 1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                
+                <div class="slider-dots" id="beach-dots"></div>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-sun"></i></div>
+                            <h3>Golden Hour Expertise</h3>
+                            <p>Perfect timing for the best beach lighting conditions</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-towel"></i></div>
+                            <h3>Beach Props</h3>
+                            <p>Access to our collection of beach props and accessories</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-cloud-sun"></i></div>
+                            <h3>Weather Knowledge</h3>
+                            <p>Expertise in working with coastal weather conditions</p>
+                        </div>
+                    </div>
+                    <button class="cta-button book-service-btn" onclick="openBookingModal('Beach Photography')">Book Beach Session</button>
+                </div>
+            </div>
+
+            <!-- Commercial Photography -->
+            <div class="service-category">
+                <div class="service-header">
+                    <h2>Commercial Photography</h2>
+                    <p>Professional product and commercial photography for businesses and brands.</p>
+                    <div class="service-price">Starting from $500</div>
+                </div>
+                
+                <div class="image-slider" id="commercial-slider">
+                    <div class="slider-container">
+                        <div class="slide">
+                            <i class="fas fa-box-open"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Product Photography</div>
+                                <div class="slide-description">Professional product shots for e-commerce</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-building"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Architecture</div>
+                                <div class="slide-description">Commercial spaces and architectural photography</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-tshirt"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Fashion & Apparel</div>
+                                <div class="slide-description">Commercial fashion and clothing photography</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-utensils"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Food Photography</div>
+                                <div class="slide-description">Mouth-watering food and beverage photography</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-nav prev" onclick="changeSlide('commercial-slider', -1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-nav next" onclick="changeSlide('commercial-slider', 1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                
+                <div class="slider-dots" id="commercial-dots"></div>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-crop-alt"></i></div>
+                            <h3>Product Staging</h3>
+                            <p>Professional product arrangement and composition</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-pen-fancy"></i></div>
+                            <h3>Brand Consistency</h3>
+                            <p>Photos that align with your brand identity</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-file-image"></i></div>
+                            <h3>Multiple Formats</h3>
+                            <p>Images optimized for web, print, and social media</p>
+                        </div>
+                    </div>
+                    <button class="cta-button book-service-btn" onclick="openBookingModal('Commercial Photography')">Book Commercial Shoot</button>
+                </div>
+            </div>
+
+            <!-- Event Photography -->
+            <div class="service-category">
+                <div class="service-header">
+                    <h2>Event Photography</h2>
+                    <p>Comprehensive coverage of corporate events, conferences, parties, and special occasions.</p>
+                    <div class="service-price">Starting from $600</div>
+                </div>
+                
+                <div class="image-slider" id="event-slider">
+                    <div class="slider-container">
+                        <div class="slide">
+                            <i class="fas fa-glass-cheers"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Corporate Events</div>
+                                <div class="slide-description">Professional coverage of business functions</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-birthday-cake"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Birthday Parties</div>
+                                <div class="slide-description">Memorable birthday celebration photography</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Graduations</div>
+                                <div class="slide-description">Capturing milestone graduation ceremonies</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-music"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Concerts & Performances</div>
+                                <div class="slide-description">Dynamic event photography with challenging lighting</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-nav prev" onclick="changeSlide('event-slider', -1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-nav next" onclick="changeSlide('event-slider', 1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                
+                <div class="slider-dots" id="event-dots"></div>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-camera-retro"></i></div>
+                            <h3>Multi-Photographer Coverage</h3>
+                            <p>Multiple angles and perspectives for comprehensive coverage</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                            <h3>Low Light Expertise</h3>
+                            <p>Specialized equipment for challenging lighting conditions</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-history"></i></div>
+                            <h3>Quick Turnaround</h3>
+                            <p>Fast delivery of edited photos after your event</p>
+                        </div>
+                    </div>
+                    <button class="cta-button book-service-btn" onclick="openBookingModal('Event Photography')">Book Event Coverage</button>
+                </div>
+            </div>
+
+            <!-- Family Portraits -->
+            <div class="service-category">
+                <div class="service-header">
+                    <h2>Family Portraits</h2>
+                    <p>Professional family photos that preserve precious memories for generations to come.</p>
+                    <div class="service-price">Starting from $300</div>
+                </div>
+                
+                <div class="image-slider" id="family-slider">
+                    <div class="slider-container">
+                        <div class="slide">
+                            <i class="fas fa-users"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Family Groups</div>
+                                <div class="slide-description">Beautiful family group portraits in natural settings</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-baby"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Newborn Sessions</div>
+                                <div class="slide-description">Gentle and safe newborn photography sessions</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-tree"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Outdoor Sessions</div>
+                                <div class="slide-description">Natural outdoor family portraits in beautiful locations</div>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-home"></i>
+                            <div class="slide-overlay">
+                                <div class="slide-title">Home Sessions</div>
+                                <div class="slide-description">Comfortable in-home family photography</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-nav prev" onclick="changeSlide('family-slider', -1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-nav next" onclick="changeSlide('family-slider', 1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                
+                <div class="slider-dots" id="family-dots"></div>
+                
+                <div class="service-details">
+                    <div class="service-features">
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-child"></i></div>
+                            <h3>All Ages Welcome</h3>
+                            <p>Specializing in photography for families with children of all ages</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-camera-retro"></i></div>
+                            <h3>Multiple Setups</h3>
+                            <p>Various poses and arrangements to capture everyone perfectly</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-print"></i></div>
+                            <h3>Print Options</h3>
+                            <p>High-quality prints and canvas options available</p>
+                        </div>
+                    </div>
+                    <button class="cta-button book-service-btn" onclick="openBookingModal('Family Portraits')">Book Family Session</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            <!-- Additional service categories would follow the same pattern -->
+            <!-- Due to space constraints, I've included only two service categories as examples -->
+
+        </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <div class="about-container">
+            <div class="about-hero">
+                <h1 class="page-title">About Fexxie Pictures</h1>
+                <p class="page-subtitle">Passionate about capturing life's most precious moments through the lens of creativity and professionalism.</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>With years of experience in professional photography, Fexxie Pictures has been capturing life's most precious moments with artistic flair and technical excellence. Our passion for storytelling through images drives us to deliver exceptional results for every client.</p>
+                    <p>From intimate family portraits to grand wedding celebrations, from high-energy sports events to corporate functions, we bring creativity, professionalism, and attention to detail to every shoot.</p>
+                    <p>Our commitment is to not just take photographs, but to create visual stories that you'll treasure forever.</p>
+                </div>
+                <div class="about-image"><i class="fas fa-camera"></i></div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Events Covered</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Weddings Shot</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <div class="about-image"><i class="fas fa-award"></i></div>
+                <div class="about-text">
+                    <h2>Our Mission</h2>
+                    <p>To capture and preserve life's most meaningful moments through exceptional photography that tells your unique story. We believe every moment deserves to be remembered beautifully.</p>
+                    <p>Our approach combines technical expertise with creative vision, ensuring that every photograph we create is not just an image, but a lasting memory that brings joy for years to come.</p>
+                    <p>We're committed to providing personalized service, understanding your vision, and delivering results that exceed your expectations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <div class="contact-container">
+            <h1 class="page-title">Get In Touch</h1>
+            <p class="page-subtitle">Ready to capture your special moments? Let's discuss your photography needs.</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <strong>Email</strong><br>
+                            info@fexxiepictures.com
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <strong>Phone</strong><br>
+                            +254 xxx xxx xxx
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <strong>Location</strong><br>
+                            Nairobi, Kenya
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <strong>Business Hours</strong><br>
+                            Mon - Sat: 9AM - 7PM<br>
+                            Sunday: By Appointment
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon"><i class="fas fa-comments"></i></div>
+                        <div>
+                            <strong>Response Time</strong><br>
+                            Within 24 Hours
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form onsubmit="submitContactForm(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interested In</label>
+                            <select id="service" name="service">
+                                <option value="">Select a service</option>
+                                <option value="Wedding Photography">Wedding Photography</option>
+                                <option value="Family Portraits">Family Portraits</option>
+                                <option value="Sports Photography">Sports Photography</option>
+                                <option value="Event Photography">Event Photography</option>
+                                <option value="Portrait Sessions">Portrait Sessions</option>
+                                <option value="Commercial Photography">Commercial Photography</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your photography needs, preferred dates, location, or any specific requirements..." required></textarea>
+                        </div>
+                        <button type="submit" class="cta-button" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <a href="#" class="logo" onclick="showPage('home')"><i class="fas fa-camera"></i> Fexxie Pictures</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('services')">Services</a></li>
+                    <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">Testimonials</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Wedding Photography</a></li>
+                    <li><a href="#">Family Portraits</a></li>
+                    <li><a href="#">Event Coverage</a></li>
+                    <li><a href="#">Commercial Photography</a></li>
+                    <li><a href="#">Portrait Sessions</a></li>
+                    <li><a href="#">Sports Photography</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <div class="footer-contact">
+                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+                    <p><i class="fas fa-phone"></i> +254 xxx xxx xxx</p>
+                    <p><i class="fas fa-envelope"></i> info@fexxiepictures.com</p>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Fexxie Pictures. All rights reserved.</p>
+                <p>Designed and developed by <span class="developer">Worldways Web Developers</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h2 id="modalTitle" style="color: var(--accent-gold); margin-bottom: 2rem; text-align: center;">Book Your Session</h2>
+            <form onsubmit="submitBooking(event)" id="bookingForm">
+                <div class="form-group">
+                    <label for="clientName">Full Name *</label>
+                    <input type="text" id="clientName" name="clientName" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientEmail">Email Address *</label>
+                    <input type="email" id="clientEmail" name="clientEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientPhone">Phone Number *</label>
+                    <input type="tel" id="clientPhone" name="clientPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Preferred Date *</label>
+                    <input type="date" id="eventDate" name="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventTime">Preferred Time *</label>
+                    <input type="time" id="eventTime" name="eventTime" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">Location *</label>
+                    <input type="text" id="location" name="location" placeholder="Where will the shoot take place?" required>
+                </div>
+                <div class="form-group">
+                    <label for="budget">Budget Range</label>
+                    <select id="budget" name="budget">
+                        <option value="">Select budget range</option>
+                        <option value="Under $300">Under $300</option>
+                        <option value="$300 - $500">$300 - $500</option>
+                        <option value="$500 - $800">$500 - $800</option>
+                        <option value="$800 - $1200">$800 - $1200</option>
+                        <option value="Above $1200">Above $1200</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="details">Additional Details</label>
+                    <textarea id="details" name="details" placeholder="Tell us more about your requirements, number of people, special requests, etc..."></textarea>
+                </div>
+                <input type="hidden" id="serviceType" name="serviceType">
+                <button type="submit" class="cta-button" style="width: 100%;">
+                    <span id="bookingButtonText">Submit Booking Request</span>
+                    <span id="bookingLoader" class="loading" style="display: none;"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>
