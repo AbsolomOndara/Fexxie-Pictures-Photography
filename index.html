@@ -11,7 +11,7 @@
 <body>
     <header>
         <nav>
-            <a href="#" class="logo" onclick="showPage('home')"><i class="fas fa-camera"></i> Fexxie Pictures</a>
+            <a href="Assets/logo.png" class="logo" onclick="showPage('home')"><i class="fas fa-camera"></i> Fexxie Pictures</a>
             <ul class="nav-links">
                 <li><a onclick="showPage('home')" class="active">Home</a></li>
                 <li><a onclick="showPage('services')">Services</a></li>
@@ -31,7 +31,7 @@
         <section class="hero">
             <div class="video-background">
                 <video autoplay muted loop playsinline poster="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><rect fill='%23111' width='1200' height='800'/><g fill='%23333'><circle cx='300' cy='200' r='50'/><circle cx='900' cy='400' r='80'/><circle cx='600' cy='600' r='60'/></g></svg>">
-                    <source src="https://assets.mixkit.co/videos/preview/mixkit-photographer-filming-with-camera-40809-large.mp4" type="video/mp4">
+                    <source src="Assets/Backvideo.mp4" type="video/mp4">
                 </video>
                 <div class="video-overlay"></div>
             </div>
@@ -47,7 +47,7 @@
     </div>
 
     <!-- SERVICES PAGE -->
-     <div id="services" class="page">
+    <div id="services" class="page">
         <div class="services-container">
             <h1 class="page-title">Our Photography Services</h1>
             <p class="page-subtitle">Professional photography services tailored to capture your most precious moments with artistry and precision</p>
@@ -57,65 +57,71 @@
                 <div class="service-header">
                     <h2>Studio Photography</h2>
                     <p>Professional studio sessions with controlled lighting and custom backdrops for perfect portraits.</p>
-                    <div class="service-price">Starting from $250</div>
+                    <div class="service-price">Starting from Ksh 2,000</div>
                 </div>
                 
-                <div class="image-slider" id="studio-slider">
+                <div class="image-slider" id="wedding-slider">
                     <div class="slider-container">
                         <div class="slide">
-                            <i class="fas fa-camera"></i>
+                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Wedding Ceremony" class="slide-image">
                             <div class="slide-overlay">
-                                <div class="slide-title">Professional Portraits</div>
-                                <div class="slide-description">Crisp, clean portraits with perfect studio lighting</div>
+                                <div class="slide-title">Fashion Sets</div>
+                                <div class="slide-description">Capturing the sacred moments of your wedding ceremony</div>
                             </div>
                         </div>
                         <div class="slide">
-                            <i class="fas fa-lightbulb"></i>
+                            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Vows & Rings" class="slide-image">
                             <div class="slide-overlay">
-                                <div class="slide-title">Lighting Control</div>
-                                <div class="slide-description">Perfectly controlled lighting for flawless results</div>
+                                <div class="slide-title">Maternity Sets</div>
+                                <div class="slide-description">The precious moment of exchanging vows and rings</div>
                             </div>
                         </div>
                         <div class="slide">
-                            <i class="fas fa-paint-roller"></i>
+                            <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Reception Joy" class="slide-image">
                             <div class="slide-overlay">
-                                <div class="slide-title">Custom Backdrops</div>
-                                <div class="slide-description">Variety of backdrops to match your style</div>
+                                <div class="slide-title">Graduations</div>
+                                <div class="slide-description">Dancing and celebration with family and friends</div>
                             </div>
                         </div>
                         <div class="slide">
-                            <i class="fas fa-user-tie"></i>
+                            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Vows & Rings" class="slide-image">
                             <div class="slide-overlay">
-                                <div class="slide-title">Professional Headshots</div>
-                                <div class="slide-description">Corporate and professional headshots</div>
+                                <div class="slide-title">Couples Affair</div>
+                                <div class="slide-description">The precious moment of exchanging vows and rings</div>
                             </div>
                         </div>
                     </div>
-                    <button class="slider-nav prev" onclick="changeSlide('studio-slider', -1)"><i class="fas fa-chevron-left"></i></button>
-                    <button class="slider-nav next" onclick="changeSlide('studio-slider', 1)"><i class="fas fa-chevron-right"></i></button>
+                    <button class="slider-nav prev" onclick="changeSlide('wedding-slider', -1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-nav next" onclick="changeSlide('wedding-slider', 1)"><i class="fas fa-chevron-right"></i></button>
                 </div>
                 
-                <div class="slider-dots" id="studio-dots"></div>
+                <div class="slider-dots" id="wedding-dots"></div>
                 
                 <div class="service-details">
                     <div class="service-features">
                         <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-cloud-sun"></i></div>
+                            <div class="feature-icon">
+                               <div class="feature-icon"><i class="fas fa-cloud-sun"></i></div>
+                            </div>
                             <h3>Controlled Environment</h3>
                             <p>Perfect conditions regardless of weather or time of day</p>
                         </div>
                         <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-couch"></i></div>
+                            <div class="feature-icon">
+                              <div class="feature-icon"><i class="fas fa-couch"></i></div>
+                            </div>
                             <h3>Comfortable Setting</h3>
                             <p>Relaxed atmosphere with all amenities provided</p>
                         </div>
                         <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-tshirt"></i></div>
+                            <div class="feature-icon">
+                               <div class="feature-icon"><i class="fas fa-tshirt"></i></div>
+                            </div>
                             <h3>Wardrobe Options</h3>
                             <p>Access to our selection of professional outfits</p>
                         </div>
                     </div>
-                    <button class="cta-button book-service-btn" onclick="openBookingModal('Studio Photography')">Book Studio Session</button>
+                    <button class="cta-button book-service-btn" onclick="openBookingModal('Studio Photography')">Book Studio Photography</button>
                 </div>
             </div>
 
@@ -130,31 +136,24 @@
                 <div class="image-slider" id="wedding-slider">
                     <div class="slider-container">
                         <div class="slide">
-                            <i class="fas fa-ring"></i>
+                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Wedding Ceremony" class="slide-image">
                             <div class="slide-overlay">
                                 <div class="slide-title">Ceremony Moments</div>
                                 <div class="slide-description">Capturing the sacred moments of your wedding ceremony</div>
                             </div>
                         </div>
                         <div class="slide">
-                            <i class="fas fa-heart"></i>
+                            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Vows & Rings" class="slide-image">
                             <div class="slide-overlay">
                                 <div class="slide-title">Vows & Rings</div>
                                 <div class="slide-description">The precious moment of exchanging vows and rings</div>
                             </div>
                         </div>
                         <div class="slide">
-                            <i class="fas fa-glass-cheers"></i>
+                            <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Reception Joy" class="slide-image">
                             <div class="slide-overlay">
                                 <div class="slide-title">Reception Joy</div>
                                 <div class="slide-description">Dancing and celebration with family and friends</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-kiss-wink-heart"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Romantic Portraits</div>
-                                <div class="slide-description">Intimate couple portraits in beautiful settings</div>
                             </div>
                         </div>
                     </div>
@@ -167,290 +166,28 @@
                 <div class="service-details">
                     <div class="service-features">
                         <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-calendar-day"></i></div>
+                            <div class="feature-icon">
+                                <div class="feature-icon"><i class="fas fa-calendar-day"></i></div>
+                            </div>
                             <h3>Full Day Coverage</h3>
                             <p>Complete wedding day photography from preparation to reception</p>
                         </div>
                         <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-paint-brush"></i></div>
+                            <div class="feature-icon">
+                              <div class="feature-icon"><i class="fas fa-paint-brush"></i></div>
+                            </div>
                             <h3>Professional Editing</h3>
                             <p>Expert photo editing and enhancement for stunning results</p>
                         </div>
                         <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-cloud"></i></div>
+                            <div class="feature-icon">
+                                 <div class="feature-icon"><i class="fas fa-cloud"></i></div>
+                            </div>
                             <h3>Online Gallery</h3>
                             <p>Private online gallery for easy sharing with family and friends</p>
                         </div>
                     </div>
                     <button class="cta-button book-service-btn" onclick="openBookingModal('Wedding Photography')">Book Wedding Photography</button>
-                </div>
-            </div>
-
-            <!-- Outdoor Photography -->
-            <div class="service-category">
-                <div class="service-header">
-                    <h2>Outdoor Photography</h2>
-                    <p>Beautiful natural light photography in scenic locations for stunning outdoor portraits.</p>
-                    <div class="service-price">Starting from $350</div>
-                </div>
-                
-                <div class="image-slider" id="outdoor-slider">
-                    <div class="slider-container">
-                        <div class="slide">
-                            <i class="fas fa-mountain"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Scenic Landscapes</div>
-                                <div class="slide-description">Breathtaking backgrounds for your portraits</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-sun"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Golden Hour</div>
-                                <div class="slide-description">Magical lighting during sunrise and sunset</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-tree"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Natural Settings</div>
-                                <div class="slide-description">Forests, parks, and natural environments</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-city"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Urban Landscapes</div>
-                                <div class="slide-description">Cityscapes and architectural backgrounds</div>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="slider-nav prev" onclick="changeSlide('outdoor-slider', -1)"><i class="fas fa-chevron-left"></i></button>
-                    <button class="slider-nav next" onclick="changeSlide('outdoor-slider', 1)"><i class="fas fa-chevron-right"></i></button>
-                </div>
-                
-                <div class="slider-dots" id="outdoor-dots"></div>
-                
-                <div class="service-details">
-                    <div class="service-features">
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
-                            <h3>Location Scouting</h3>
-                            <p>We find the perfect outdoor settings for your photoshoot</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-sun"></i></div>
-                            <h3>Natural Lighting</h3>
-                            <p>Beautiful natural light for soft, flattering portraits</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-wind"></i></div>
-                            <h3>Weather Planning</h3>
-                            <p>Flexible scheduling to accommodate weather conditions</p>
-                        </div>
-                    </div>
-                    <button class="cta-button book-service-btn" onclick="openBookingModal('Outdoor Photography')">Book Outdoor Session</button>
-                </div>
-            </div>
-
-            <!-- Beach Photography -->
-            <div class="service-category">
-                <div class="service-header">
-                    <h2>Beach & Picnic Photography</h2>
-                    <p>Sunny, relaxed sessions at beautiful beach locations or scenic picnic spots.</p>
-                    <div class="service-price">Starting from $400</div>
-                </div>
-                
-                <div class="image-slider" id="beach-slider">
-                    <div class="slider-container">
-                        <div class="slide">
-                            <i class="fas fa-umbrella-beach"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Sunset Beaches</div>
-                                <div class="slide-description">Breathtaking beach photos at golden hour</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-water"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Ocean Waves</div>
-                                <div class="slide-description">Dynamic photos with ocean backgrounds</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-basketball-ball"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Beach Activities</div>
-                                <div class="slide-description">Candid shots of beach fun and games</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-wine-bottle"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Picnic Settings</div>
-                                <div class="slide-description">Charming picnic setups in beautiful locations</div>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="slider-nav prev" onclick="changeSlide('beach-slider', -1)"><i class="fas fa-chevron-left"></i></button>
-                    <button class="slider-nav next" onclick="changeSlide('beach-slider', 1)"><i class="fas fa-chevron-right"></i></button>
-                </div>
-                
-                <div class="slider-dots" id="beach-dots"></div>
-                
-                <div class="service-details">
-                    <div class="service-features">
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-sun"></i></div>
-                            <h3>Golden Hour Expertise</h3>
-                            <p>Perfect timing for the best beach lighting conditions</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-towel"></i></div>
-                            <h3>Beach Props</h3>
-                            <p>Access to our collection of beach props and accessories</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-cloud-sun"></i></div>
-                            <h3>Weather Knowledge</h3>
-                            <p>Expertise in working with coastal weather conditions</p>
-                        </div>
-                    </div>
-                    <button class="cta-button book-service-btn" onclick="openBookingModal('Beach Photography')">Book Beach Session</button>
-                </div>
-            </div>
-
-            <!-- Commercial Photography -->
-            <div class="service-category">
-                <div class="service-header">
-                    <h2>Commercial Photography</h2>
-                    <p>Professional product and commercial photography for businesses and brands.</p>
-                    <div class="service-price">Starting from $500</div>
-                </div>
-                
-                <div class="image-slider" id="commercial-slider">
-                    <div class="slider-container">
-                        <div class="slide">
-                            <i class="fas fa-box-open"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Product Photography</div>
-                                <div class="slide-description">Professional product shots for e-commerce</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-building"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Architecture</div>
-                                <div class="slide-description">Commercial spaces and architectural photography</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-tshirt"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Fashion & Apparel</div>
-                                <div class="slide-description">Commercial fashion and clothing photography</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-utensils"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Food Photography</div>
-                                <div class="slide-description">Mouth-watering food and beverage photography</div>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="slider-nav prev" onclick="changeSlide('commercial-slider', -1)"><i class="fas fa-chevron-left"></i></button>
-                    <button class="slider-nav next" onclick="changeSlide('commercial-slider', 1)"><i class="fas fa-chevron-right"></i></button>
-                </div>
-                
-                <div class="slider-dots" id="commercial-dots"></div>
-                
-                <div class="service-details">
-                    <div class="service-features">
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-crop-alt"></i></div>
-                            <h3>Product Staging</h3>
-                            <p>Professional product arrangement and composition</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-pen-fancy"></i></div>
-                            <h3>Brand Consistency</h3>
-                            <p>Photos that align with your brand identity</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-file-image"></i></div>
-                            <h3>Multiple Formats</h3>
-                            <p>Images optimized for web, print, and social media</p>
-                        </div>
-                    </div>
-                    <button class="cta-button book-service-btn" onclick="openBookingModal('Commercial Photography')">Book Commercial Shoot</button>
-                </div>
-            </div>
-
-            <!-- Event Photography -->
-            <div class="service-category">
-                <div class="service-header">
-                    <h2>Event Photography</h2>
-                    <p>Comprehensive coverage of corporate events, conferences, parties, and special occasions.</p>
-                    <div class="service-price">Starting from $600</div>
-                </div>
-                
-                <div class="image-slider" id="event-slider">
-                    <div class="slider-container">
-                        <div class="slide">
-                            <i class="fas fa-glass-cheers"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Corporate Events</div>
-                                <div class="slide-description">Professional coverage of business functions</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-birthday-cake"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Birthday Parties</div>
-                                <div class="slide-description">Memorable birthday celebration photography</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-graduation-cap"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Graduations</div>
-                                <div class="slide-description">Capturing milestone graduation ceremonies</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-music"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Concerts & Performances</div>
-                                <div class="slide-description">Dynamic event photography with challenging lighting</div>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="slider-nav prev" onclick="changeSlide('event-slider', -1)"><i class="fas fa-chevron-left"></i></button>
-                    <button class="slider-nav next" onclick="changeSlide('event-slider', 1)"><i class="fas fa-chevron-right"></i></button>
-                </div>
-                
-                <div class="slider-dots" id="event-dots"></div>
-                
-                <div class="service-details">
-                    <div class="service-features">
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-camera-retro"></i></div>
-                            <h3>Multi-Photographer Coverage</h3>
-                            <p>Multiple angles and perspectives for comprehensive coverage</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
-                            <h3>Low Light Expertise</h3>
-                            <p>Specialized equipment for challenging lighting conditions</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-history"></i></div>
-                            <h3>Quick Turnaround</h3>
-                            <p>Fast delivery of edited photos after your event</p>
-                        </div>
-                    </div>
-                    <button class="cta-button book-service-btn" onclick="openBookingModal('Event Photography')">Book Event Coverage</button>
                 </div>
             </div>
 
@@ -465,31 +202,24 @@
                 <div class="image-slider" id="family-slider">
                     <div class="slider-container">
                         <div class="slide">
-                            <i class="fas fa-users"></i>
+                            <img src="https://images.unsplash.com/photo-1549056572-75914d6d7e1a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Family Groups" class="slide-image">
                             <div class="slide-overlay">
                                 <div class="slide-title">Family Groups</div>
                                 <div class="slide-description">Beautiful family group portraits in natural settings</div>
                             </div>
                         </div>
                         <div class="slide">
-                            <i class="fas fa-baby"></i>
+                            <img src="https://images.unsplash.com/photo-1571997478999-71aa7b1f49c9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Newborn Sessions" class="slide-image">
                             <div class="slide-overlay">
                                 <div class="slide-title">Newborn Sessions</div>
                                 <div class="slide-description">Gentle and safe newborn photography sessions</div>
                             </div>
                         </div>
                         <div class="slide">
-                            <i class="fas fa-tree"></i>
+                            <img src="https://images.unsplash.com/photo-1571928592176-6b4a837d64f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Outdoor Sessions" class="slide-image">
                             <div class="slide-overlay">
                                 <div class="slide-title">Outdoor Sessions</div>
                                 <div class="slide-description">Natural outdoor family portraits in beautiful locations</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <i class="fas fa-home"></i>
-                            <div class="slide-overlay">
-                                <div class="slide-title">Home Sessions</div>
-                                <div class="slide-description">Comfortable in-home family photography</div>
                             </div>
                         </div>
                     </div>
@@ -502,17 +232,23 @@
                 <div class="service-details">
                     <div class="service-features">
                         <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-child"></i></div>
+                            <div class="feature-icon">
+                                <img src="https://images.unsplash.com/photo-1516585427167-9f4af9627e6c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="All Ages Welcome">
+                            </div>
                             <h3>All Ages Welcome</h3>
                             <p>Specializing in photography for families with children of all ages</p>
                         </div>
                         <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-camera-retro"></i></div>
+                            <div class="feature-icon">
+                                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Multiple Setups">
+                            </div>
                             <h3>Multiple Setups</h3>
                             <p>Various poses and arrangements to capture everyone perfectly</p>
                         </div>
                         <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-print"></i></div>
+                            <div class="feature-icon">
+                                <img src="https://images.unsplash.com/photo-1517840545241-b491010a8af4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Print Options">
+                            </div>
                             <h3>Print Options</h3>
                             <p>High-quality prints and canvas options available</p>
                         </div>
@@ -520,12 +256,6 @@
                     <button class="cta-button book-service-btn" onclick="openBookingModal('Family Portraits')">Book Family Session</button>
                 </div>
             </div>
-        </div>
-    </div>
-
-            <!-- Additional service categories would follow the same pattern -->
-            <!-- Due to space constraints, I've included only two service categories as examples -->
-
         </div>
     </div>
 
@@ -544,7 +274,17 @@
                     <p>From intimate family portraits to grand wedding celebrations, from high-energy sports events to corporate functions, we bring creativity, professionalism, and attention to detail to every shoot.</p>
                     <p>Our commitment is to not just take photographs, but to create visual stories that you'll treasure forever.</p>
                 </div>
-                <div class="about-image"><i class="fas fa-camera"></i></div>
+               <div class="about-image">
+    <img src="assets/about.jpg" alt="About our company">
+</div>
+<style>
+    .about-image img {
+        width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    }
+</style>
             </div>
 
             <div class="stats-grid">
