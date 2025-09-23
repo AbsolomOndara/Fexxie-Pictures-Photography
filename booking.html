@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Event Coverage</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: black;
+      color: gold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .form-container {
+      background: #111;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 0 20px gold;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: gold;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      color: gold;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid gold;
+      border-radius: 5px;
+      background: wheat;
+      color: black;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #FFD700;
+      box-shadow: 0 0 5px gold;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background: gold;
+      border: none;
+      border-radius: 5px;
+      color: black;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #FFD700;
+    }
+    .thank-you {
+      text-align: center;
+      font-size: 20px;
+      padding: 20px;
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Book Event Coverage</h2>
+    <form id="bookingForm" action="https://formspree.io/f/mwprkpyv" method="POST">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="eventType">Event Type</label>
+      <select id="eventType" name="eventType" required>
+        <option value="" disabled selected>-- Select Event --</option>
+        <option value="Wedding Photography">Wedding Photography</option>
+        <option value="Family Portraits">Family Portraits</option>
+        <option value="Beach Photography">Beach Photography</option>
+        <option value="Conference and Event Photography">Conference and Event Photography</option>
+        <option value="Portrait Sessions">Portrait Sessions</option>
+        <option value="Real Estate Photography">Real Estate Photography</option>
+        <option value="Sports Photography">Sports Photography</option>
+        <option value="Studio Photography">Studio Photography</option>
+        <option value="General Events Coverage">General Events Coverage/option>
+      </select>
+
+      <label for="date">Event Date</label>
+      <input type="date" id="date" name="date" required>
+
+      <label for="details">Event Details</label>
+      <textarea id="details" name="details" rows="4" required></textarea>
+
+      <button type="submit">Submit Booking</button>
+    </form>
+    <div id="thankYouMessage" class="thank-you" style="display: none;">
+      Thank you for booking! Redirecting you back to home...
+    </div>
+  </div>
+
+  <script>
+    const bookingForm = document.getElementById("bookingForm");
+
+    bookingForm.addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(bookingForm);
+
+      try {
+        // Send form data to Formspree
+        const response = await fetch(bookingForm.action, {
+          method: "POST",
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          bookingForm.style.display = "none";
+          document.getElementById("thankYouMessage").style.display = "block";
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 3000);
+        } else {
+          alert("Oops! Something went wrong, please try again.");
+        }
+      } catch (error) {
+        alert("Error submitting form. Please check your connection.");
+      }
+    });
+  </script>
+
+</body>
+</html>

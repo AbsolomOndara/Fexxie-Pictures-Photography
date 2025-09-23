@@ -4,501 +4,623 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fexxie Pictures - Professional Photography Services</title>
+    <meta name="description" content="Award-winning photography services in Nairobi, Kenya. Specializing in weddings, portraits, events, and commercial photography.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <header>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+        <header>
         <nav>
-            <a href="Assets/logo.png" class="logo" onclick="showPage('home')"><i class="fas fa-camera"></i> Fexxie Pictures</a>
+            <a href="#" class="logo" onclick="showPage('home')">
+    <img src="Assets/logo.png" alt="Fexxie Pictures Logo" class="logo-img">
+</a>
             <ul class="nav-links">
-                <li><a onclick="showPage('home')" class="active">Home</a></li>
-                <li><a onclick="showPage('services')">Services</a></li>
-                <li><a onclick="showPage('about')">About</a></li>
-                <li><a onclick="showPage('contact')">Contact</a></li>
+                <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><a href="#" onclick="showPage('services')">Services</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                <li><a href="#" class="btn btn-outline" onclick="openCatalogModal()">Get Catalogue</a></li>
             </ul>
-            <div class="mobile-menu" onclick="toggleMobileMenu()">
+            <div class="mobile-toggle">
                 <span></span>
                 <span></span>
                 <span></span>
             </div>
         </nav>
     </header>
+    <script>
+    const mobileToggle = document.querySelector(".mobile-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    mobileToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+    mobileToggle.classList.toggle("active");
+});
+</script>
 
     <!-- HOME PAGE -->
     <div id="home" class="page active">
-        <section class="hero">
-            <div class="video-background">
-                <video autoplay muted loop playsinline poster="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'><rect fill='%23111' width='1200' height='800'/><g fill='%23333'><circle cx='300' cy='200' r='50'/><circle cx='900' cy='400' r='80'/><circle cx='600' cy='600' r='60'/></g></svg>">
-                    <source src="Assets/Backvideo.mp4" type="video/mp4">
-                </video>
-                <div class="video-overlay"></div>
+    <section class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="Assets/Backvideo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-award" aria-hidden="true"></i>
+                Award-Winning Photography Studio
             </div>
-            <div class="hero-content">
-                <h1>Fexxie Pictures</h1>
-                <p>Capturing Life's Most Precious Moments</p>
-                <a href="#" class="cta-button" onclick="showPage('services')">Explore Our Services</a>
+            <h1 class="hero-title">Fexxie Pictures</h1>
+            <p class="hero-subtitle">Capturing Life's Most Precious Moments with Artistic Excellence</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary" onclick="showPage('services')">
+                    <i class="fas fa-camera" aria-hidden="true"></i>
+                    Explore Services
+                </a>
+                <a href="#" class="btn btn-outline" onclick="showPage('about')">
+                    <i class="fas fa-play" aria-hidden="true"></i>
+                    Our Story
+                </a>
+                <a href="#" class="btn btn-outline" onclick="openCatalogModal()">
+                    <i class="fas fa-book" aria-hidden="true"></i>
+                    Get Catalogue
+                </a>
             </div>
-            <div class="scroll-indicator" onclick="showPage('services')">
-                <i class="fas fa-chevron-down"></i>
+        </div>
+        
+        <div class="scroll-indicator" onclick="showPage('services')" aria-label="Scroll to services">
+            <div class="scroll-line"></div>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </div>
+    </section>
+    
+    <!-- Catalogue Modal -->
+    <div class="modal" id="catalog-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCatalogModal()">&times;</button>
+            <h2 class="modal-title">Request Our Catalogue</h2>
+            <p class="modal-subtitle">Fill out the form below to receive our photography catalogue.</p>
+            
+            <form id="catalog-form" action="https://formspree.io/f/mwprkpyv" method="POST">
+                <div class="form-group">
+                    <label for="name" class="form-label">Full Name</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="Enter your phone number" required>
+                </div>
+                
+                <input type="hidden" name="message" value="Catalogue Request">
+                
+                <button type="submit" class="form-submit">
+                    <i class="fas fa-paper-plane"></i>
+                    Request Catalogue
+                </button>
+            </form>
+            
+            <div class="success-message">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Thank You!</h3>
+                <p>Your catalogue request has been submitted successfully. We'll contact you shortly.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Modal functions
+    function openCatalogModal() {
+        document.getElementById('catalog-modal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCatalogModal() {
+        document.getElementById('catalog-modal').classList.remove('active');
+        document.body.style.overflow = 'auto';
+        
+        // Reset form
+        document.getElementById('catalog-form').reset();
+        
+        // Hide success message if shown
+        document.querySelector('.success-message').style.display = 'none';
+        document.querySelector('.modal-subtitle').style.display = 'block';
+        document.getElementById('catalog-form').style.display = 'block';
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('catalog-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeCatalogModal();
+        }
+    });
+
+    // Form submission
+    document.getElementById('catalog-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Show success message
+        document.querySelector('.modal-subtitle').style.display = 'none';
+        document.getElementById('catalog-form').style.display = 'none';
+        document.querySelector('.success-message').style.display = 'block';
+        setTimeout(function() {
+            closeCatalogModal();
+        }, 3000);
+    });
+</script>
+    
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <section class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    Professional Services
+                </div>
+                <br>
+                <br>
+                <h1 class="section-title">Our Photography Services</h1>
+                <p class="section-subtitle">Professional photography services tailored to capture your most precious moments with artistry and precision</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Wedding Photography -->
+                <div class="service-card" data-service="Wedding Photography">
+                    <div class="service-image" onclick="showImagePopup('Assets/Wedding/w1.jpg')">
+                        <img src="Assets/Wedding/w2.jpg" alt="Wedding Photography" loading="lazy">
+                        <div class="service-overlay">
+                            <div class="overlay-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Wedding Photography</h3>
+                        <p class="service-description">Capture your special day with elegant, timeless photography that tells your love story beautifully.</p>
+                        <div class="service-price">Starting from Ksh 50,000</div>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Full day coverage</li>
+                            <li><i class="fas fa-check"></i> Professional editing</li>
+                            <li><i class="fas fa-check"></i> Online gallery</li>
+                            <li><i class="fas fa-check"></i> Engagement session</li>
+                        </ul>
+                        <button type="button" class="btn btn-primary" onclick="window.location.href='booking.html'" style="width: 100%;">
+    Book Event Coverage
+</button>
+
+                        <br>
+                        <br>
+                        <br>
+                        <a href="https://files.fm/u/nxhv42xk5x" target="_blank" class="btn btn-primary" style="width: 100%; display: inline-block; text-align: center; text-decoration: none;">
+    See More on My Gallery
+</a>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Family Portraits -->
+                <div class="service-card" data-service="Family Portraits">
+                    <div class="service-image" onclick="showImagePopup('Assets/Family/f3.jpg')">
+                        <img src="Assets/Family/f2.jpg" alt="Family Portraits" loading="lazy">
+                        <div class="service-overlay">
+                            <div class="overlay-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Family Portraits</h3>
+                        <p class="service-description">Professional family photos that preserve precious memories for generations to come.</p>
+                        <div class="service-price">Starting from Ksh 15,000</div>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> All ages welcome</li>
+                            <li><i class="fas fa-check"></i> Multiple setups</li>
+                            <li><i class="fas fa-check"></i> Print options</li>
+                            <li><i class="fas fa-check"></i> Location flexibility</li>
+                        </ul>
+                            <button type="button" class="btn btn-primary" onclick="window.location.href='booking.html'" style="width: 100%;">
+    Book Event Coverage
+</button>
+                        <br>
+                        <br>
+                        <br>
+                        <a href="https://files.fm/u/nxhv42xk5x" target="_blank" class="btn btn-primary" style="width: 100%; display: inline-block; text-align: center; text-decoration: none;">
+    See More on My Gallery
+</a>
+                    </div>
+                </div>
+
+                <!-- Beach Photography -->
+                <div class="service-card" data-service="Beach Photography">
+                    <div class="service-image" onclick="showImagePopup('Assets/Beach/b1.jpg')">
+                        <img src="Assets/Beach/b2.jpg" alt="Beach Photography" loading="lazy">
+                        <div class="service-overlay">
+                            <div class="overlay-icon">
+                                <i class="fas fa-umbrella-beach"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Beach Photography</h3>
+                        <p class="service-description">Stunning beach portraits that capture the beauty against a seaside backdrop.</p>
+                        <div class="service-price">Starting from Ksh 20,000</div>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Golden hour sessions</li>
+                            <li><i class="fas fa-check"></i> Natural lighting</li>
+                            <li><i class="fas fa-check"></i> Coastal locations</li>
+                            <li><i class="fas fa-check"></i> Sunset captures</li>
+                        </ul>
+                           <button type="button" class="btn btn-primary" onclick="window.location.href='booking.html'" style="width: 100%;">
+    Book Event Coverage
+</button>
+                        <br>
+                        <br>
+                        <br>
+                        <a href="https://files.fm/u/nxhv42xk5x" target="_blank" class="btn btn-primary" style="width: 100%; display: inline-block; text-align: center; text-decoration: none;">
+    See More on My Gallery
+</a>
+                    </div>
+                </div>
+
+                <!-- Conference & Event Photography -->
+                <div class="service-card" data-service="Conference & Event Photography">
+                    <div class="service-image" onclick="showImagePopup('Assets/Conferences/c2.jpg')">
+                        <img src="Assets/Conferences/c1.jpg" alt="Conference Photography" loading="lazy">
+                        <div class="service-overlay">
+                            <div class="overlay-icon">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Conference & Event Photography</h3>
+                        <p class="service-description">Professional coverage of corporate events, conferences, and business gatherings.</p>
+                        <div class="service-price">Starting from Ksh 25,000</div>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Full event coverage</li>
+                            <li><i class="fas fa-check"></i> Keynote moments</li>
+                            <li><i class="fas fa-check"></i> Quick delivery</li>
+                            <li><i class="fas fa-check"></i> Professional networking</li>
+                        </ul>
+                            <button type="button" class="btn btn-primary" onclick="window.location.href='booking.html'" style="width: 100%;">
+    Book Event Coverage
+</button>
+                        <br>
+                        <br>
+                        <br>
+                        <a href="https://files.fm/u/nxhv42xk5x" target="_blank" class="btn btn-primary" style="width: 100%; display: inline-block; text-align: center; text-decoration: none;">
+    See More on My Gallery
+</a>
+                    </div>
+                </div>
+
+                <!-- Portrait Sessions -->
+                <div class="service-card" data-service="Portrait Sessions">
+                    <div class="service-image" onclick="showImagePopup('Assets/Portraits/p2.jpg')">
+                        <img src="Assets/Portraits/p1.jpg" alt="Portrait Photography" loading="lazy">
+                        <div class="service-overlay">
+                            <div class="overlay-icon">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Portrait Sessions</h3>
+                        <p class="service-description">Individual portrait sessions for professionals, graduates, and personal branding.</p>
+                        <div class="service-price">Starting from Ksh 8,000</div>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Professional headshots</li>
+                            <li><i class="fas fa-check"></i> Personal branding</li>
+                            <li><i class="fas fa-check"></i> Multiple looks</li>
+                            <li><i class="fas fa-check"></i> LinkedIn optimization</li>
+                        </ul>
+                            <button type="button" class="btn btn-primary" onclick="window.location.href='booking.html'" style="width: 100%;">
+    Book Event Coverage
+</button>
+                        <br>
+                        <br>
+                        <br>
+                        <a href="https://files.fm/u/nxhv42xk5x" target="_blank" class="btn btn-primary" style="width: 100%; display: inline-block; text-align: center; text-decoration: none;">
+    See More on My Gallery
+</a>
+                    </div>
+                </div>
+
+                <!-- Real Estate Photography -->
+                <div class="service-card" data-service="Real Estate Photography">
+                    <div class="service-image" onclick="showImagePopup('Assets/estate/e2.jpg')">
+                        <img src="Assets/estate/e1.jpg" alt="Real Estate Photography" loading="lazy">
+                        <div class="service-overlay">
+                            <div class="overlay-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Real Estate Photography</h3>
+                        <p class="service-description">High-quality property photography to showcase homes and commercial spaces.</p>
+                        <div class="service-price">Starting from Ksh 12,000</div>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Interior & exterior</li>
+                            <li><i class="fas fa-check"></i> HDR processing</li>
+                            <li><i class="fas fa-check"></i> Virtual tours</li>
+                            <li><i class="fas fa-check"></i> Drone photography</li>
+                        </ul>
+                            <button type="button" class="btn btn-primary" onclick="window.location.href='booking.html'" style="width: 100%;">
+    Book Event Coverage
+</button>
+                        <br>
+                        <br>
+                        <br>
+                        <a href="https://files.fm/u/nxhv42xk5x" target="_blank" class="btn btn-primary" style="width: 100%; display: inline-block; text-align: center; text-decoration: none;">
+    See More on My Gallery
+</a>
+                    </div>
+                </div>
+
+                <!-- Sports Photography -->
+                <div class="service-card" data-service="Sports Photography">
+                    <div class="service-image" onclick="showImagePopup('Assets/Sports/s1.jpg')">
+                        <img src="Assets/Sports/s2.jpg" alt="Sports Photography" loading="lazy">
+                        <div class="service-overlay">
+                            <div class="overlay-icon">
+                                <i class="fas fa-running"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Sports Photography</h3>
+                        <p class="service-description">Dynamic sports photography capturing the energy and emotion of athletic moments.</p>
+                        <div class="service-price">Starting from Ksh 18,000</div>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Action shots</li>
+                            <li><i class="fas fa-check"></i> Team photos</li>
+                            <li><i class="fas fa-check"></i> Event coverage</li>
+                            <li><i class="fas fa-check"></i> Award ceremonies</li>
+                        </ul>
+                            <button type="button" class="btn btn-primary" onclick="window.location.href='booking.html'" style="width: 100%;">
+    Book Event Coverage
+</button>
+                        <br>
+                        <br>
+                        <br>
+                        <a href="https://files.fm/u/nxhv42xk5x" target="_blank" class="btn btn-primary" style="width: 100%; display: inline-block; text-align: center; text-decoration: none;">
+    See More on My Gallery
+</a>
+                    </div>
+                </div>
+
+                <!-- Studio Photography -->
+                <div class="service-card" data-service="Studio Photography">
+                    <div class="service-image" onclick="showImagePopup('Assets/Studio/s7.jpg')">
+                        <img src="Assets/Studio/s2.jpg" alt="Studio Photography" loading="lazy">
+                        <div class="service-overlay">
+                            <div class="overlay-icon">
+                                <i class="fas fa-camera-retro"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">Studio Photography</h3>
+                        <p class="service-description">Professional studio sessions with controlled lighting and custom backdrops.</p>
+                        <div class="service-price">Starting from Ksh 10,000</div>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Controlled environment</li>
+                            <li><i class="fas fa-check"></i> Professional lighting</li>
+                            <li><i class="fas fa-check"></i> Custom backdrops</li>
+                            <li><i class="fas fa-check"></i> Wardrobe assistance</li>
+                        </ul>
+                           <button type="button" class="btn btn-primary" onclick="window.location.href='booking.html'" style="width: 100%;">
+    Book Event Coverage
+</button>
+                        <br>
+                        <br>
+                        <br>
+                        <a href="https://files.fm/u/nxhv42xk5x" target="_blank" class="btn btn-primary" style="width: 100%; display: inline-block; text-align: center; text-decoration: none;">
+    See More on My Gallery
+</a>
+                    </div>
+                </div>
+
+                <!-- General Event Coverage -->
+                <div class="service-card" data-service="General Event Coverage">
+                    <div class="service-image" onclick="showImagePopup('Assets/General/g2.jpg')">
+                        <img src="Assets/General/g1.jpg" alt="Event Photography" loading="lazy">
+                        <div class="service-overlay">
+                            <div class="overlay-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3 class="service-title">General Event Coverage</h3>
+                        <p class="service-description">Comprehensive coverage of parties, celebrations, and special occasions.</p>
+                        <div class="service-price">Starting from Ksh 20,000</div>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Full event coverage</li>
+                            <li><i class="fas fa-check"></i> Candid moments</li>
+                            <li><i class="fas fa-check"></i> Group photos</li>
+                            <li><i class="fas fa-check"></i> Social media ready</li>
+                        </ul>
+                           <button type="button" class="btn btn-primary" onclick="window.location.href='booking.html'" style="width: 100%;">
+    Book Event Coverage
+</button>
+                        <br>
+                        <br>
+                        <br>
+                        <a href="https://files.fm/u/nxhv42xk5x" target="_blank" class="btn btn-primary" style="width: 100%; display: inline-block; text-align: center; text-decoration: none;">
+    See More on My Gallery
+</a>
+                    </div>
+                </div>
             </div>
         </section>
     </div>
 
-    <!-- SERVICES PAGE -->
-    <div id="services" class="page">
-        <div class="services-container">
-            <h1 class="page-title">Our Photography Services</h1>
-            <p class="page-subtitle">Professional photography services tailored to capture your most precious moments with artistry and precision</p>
-
-            <!-- Studio Photography -->
-            <div class="service-category">
-                <div class="service-header">
-                    <h2>Studio Photography</h2>
-                    <p>Professional studio sessions with controlled lighting and custom backdrops for perfect portraits.</p>
-                    <div class="service-price">Starting from Ksh 2,000</div>
-                </div>
-                
-                <div class="image-slider" id="wedding-slider">
-                    <div class="slider-container">
-                        <div class="slide">
-                            <img src="Assets/Studio/s4.jpg" alt="Wedding Ceremony" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Fashion Sets</div>
-                                <div class="slide-description">Capturing the sacred moments of your wedding ceremony</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Studio/s14.jpg" alt="Vows & Rings" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Maternity Sets</div>
-                                <div class="slide-description">Capturing Life's Most Precious Moments</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Studio/s15.jpg" alt="Reception Joy" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Graduations</div>
-                                <div class="slide-description">Dancing and celebration with family and friends</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Studio/s11.jpg" alt="Vows & Rings" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Couples Affair</div>
-                                <div class="slide-description">The precious moment of exchanging vows and rings</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Studio/s1.jpg" alt="Vows & Rings" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Studio Sessions</div>
-                                <div class="slide-description">Capturing Life's Most Precious Moments</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Studio/s2.jpg" alt="Vows & Rings" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Studio Sessions</div>
-                                <div class="slide-description">Capturing Life's Most Precious Moments</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Studio/s3.jpg" alt="Vows & Rings" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Studio Sessions</div>
-                                <div class="slide-description">Capturing Life's Most Precious Moments</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Studio/s4.jpg" alt="Vows & Rings" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Studio Sessions</div>
-                                <div class="slide-description">Capturing Life's Most Precious Moments</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Studio/s5.jpg" alt="Vows & Rings" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Studio Sessions</div>
-                                <div class="slide-description">Capturing Life's Most Precious Moments</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Studio/s6.jpg" alt="Vows & Rings" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Studio Sessions</div>
-                                <div class="slide-description">Capturing Life's Most Precious Moments</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Studio/s7.jpg" alt="Vows & Rings" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Studio Sessions</div>
-                                <div class="slide-description">Capturing Life's Most Precious Moments</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Studio/s8.jpg" alt="Vows & Rings" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Studio Sessions</div>
-                                <div class="slide-description">Capturing Life's Most Precious Moments</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Studio/s9.jpg" alt="Vows & Rings" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Studio Sessions</div>
-                                <div class="slide-description">Capturing Life's Most Precious Moments</div>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="slider-nav prev" onclick="changeSlide('wedding-slider', -1)"><i class="fas fa-chevron-left"></i></button>
-                    <button class="slider-nav next" onclick="changeSlide('wedding-slider', 1)"><i class="fas fa-chevron-right"></i></button>
-                </div>
-                
-                <div class="slider-dots" id="wedding-dots"></div>
-                
-                <div class="service-details">
-                    <div class="service-features">
-                        <div class="feature">
-                            <div class="feature-icon">
-                               <div class="feature-icon"><i class="fas fa-cloud-sun"></i></div>
-                            </div>
-                            <h3>Controlled Environment</h3>
-                            <p>Perfect conditions regardless of weather or time of day</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon">
-                              <div class="feature-icon"><i class="fas fa-couch"></i></div>
-                            </div>
-                            <h3>Comfortable Setting</h3>
-                            <p>Relaxed atmosphere with all amenities provided</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon">
-                               <div class="feature-icon"><i class="fas fa-tshirt"></i></div>
-                            </div>
-                            <h3>Wardrobe Options</h3>
-                            <p>Access to our selection of professional outfits</p>
-                        </div>
-                    </div>
-                    <button class="cta-button book-service-btn" onclick="openBookingModal('Studio Photography')">Book Studio Photography</button>
-                </div>
-            </div>
-
-            <!-- Wedding Photography -->
-            <div class="service-category">
-                <div class="service-header">
-                    <h2>Wedding Photography</h2>
-                    <p>Capture your special day with elegant, timeless photography that tells your love story beautifully.</p>
-                    <div class="service-price">Starting from $1,200</div>
-                </div>
-                
-                <div class="image-slider" id="wedding-slider">
-                    <div class="slider-container">
-                        <div class="slide">
-                            <img src="Assets/Wedding/w1.jpg" alt="Wedding Ceremony" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Ceremony Moments</div>
-                                <div class="slide-description">Capturing the sacred moments of your wedding ceremony</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Wedding/w2.jpg" alt="Vows & Rings" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Vows & Rings</div>
-                                <div class="slide-description">The precious moment of exchanging vows and rings</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Wedding/w3.jpg" alt="Reception Joy" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Reception Joy</div>
-                                <div class="slide-description">Dancing and celebration with family and friends</div>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="slider-nav prev" onclick="changeSlide('wedding-slider', -1)"><i class="fas fa-chevron-left"></i></button>
-                    <button class="slider-nav next" onclick="changeSlide('wedding-slider', 1)"><i class="fas fa-chevron-right"></i></button>
-                </div>
-                
-                <div class="slider-dots" id="wedding-dots"></div>
-                
-                <div class="service-details">
-                    <div class="service-features">
-                        <div class="feature">
-                            <div class="feature-icon">
-                                <div class="feature-icon"><i class="fas fa-calendar-day"></i></div>
-                            </div>
-                            <h3>Full Day Coverage</h3>
-                            <p>Complete wedding day photography from preparation to reception</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon">
-                              <div class="feature-icon"><i class="fas fa-paint-brush"></i></div>
-                            </div>
-                            <h3>Professional Editing</h3>
-                            <p>Expert photo editing and enhancement for stunning results</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon">
-                                 <div class="feature-icon"><i class="fas fa-cloud"></i></div>
-                            </div>
-                            <h3>Online Gallery</h3>
-                            <p>Private online gallery for easy sharing with family and friends</p>
-                        </div>
-                    </div>
-                    <button class="cta-button book-service-btn" onclick="openBookingModal('Wedding Photography')">Book Wedding Photography</button>
-                </div>
-            </div>
-
-            <!-- Family Portraits -->
-            <div class="service-category">
-                <div class="service-header">
-                    <h2>Family Portraits</h2>
-                    <p>Professional family photos that preserve precious memories for generations to come.</p>
-                    <div class="service-price">Starting from $300</div>
-                </div>
-                
-                <div class="image-slider" id="family-slider">
-                    <div class="slider-container">
-                        <div class="slide">
-                            <img src="Assets/Family/f1.jpg" alt="Family Groups" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Family Groups</div>
-                                <div class="slide-description">Beautiful family group portraits in natural settings</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Family/f2.jpg" alt="Newborn Sessions" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Newborn Sessions</div>
-                                <div class="slide-description">Gentle and safe newborn photography sessions</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Family/f3.jpg" alt="Outdoor Sessions" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Outdoor Sessions</div>
-                                <div class="slide-description">Natural outdoor family portraits in beautiful locations</div>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="slider-nav prev" onclick="changeSlide('family-slider', -1)"><i class="fas fa-chevron-left"></i></button>
-                    <button class="slider-nav next" onclick="changeSlide('family-slider', 1)"><i class="fas fa-chevron-right"></i></button>
-                </div>
-                
-                <div class="slider-dots" id="family-dots"></div>
-                
-                <div class="service-details">
-                    <div class="service-features">
-                        <div class="feature">
-                            <div class="feature-icon">
-                                <img src="https://images.unsplash.com/photo-1516585427167-9f4af9627e6c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="All Ages Welcome">
-                            </div>
-                            <h3>All Ages Welcome</h3>
-                            <p>Specializing in photography for families with children of all ages</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon">
-                                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Multiple Setups">
-                            </div>
-                            <h3>Multiple Setups</h3>
-                            <p>Various poses and arrangements to capture everyone perfectly</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon">
-                                <img src="https://images.unsplash.com/photo-1517840545241-b491010a8af4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Print Options">
-                            </div>
-                            <h3>Print Options</h3>
-                            <p>High-quality prints and canvas options available</p>
-                        </div>
-                    </div>
-                    <button class="cta-button book-service-btn" onclick="openBookingModal('Family Portraits')">Book Family Session</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-     <!-- Beach Photography -->
-            <div class="service-category">
-                <div class="service-header">
-                    <h2>Beach Photography</h2>
-                    <p>Stunning beach portraits that capture the beauty of your family against a seaside backdrop.</p>
-                    <div class="service-price">Starting from $300</div>
-                </div>
-                
-                <div class="image-slider" id="family-slider">
-                    <div class="slider-container">
-                        <div class="slide">
-                            <img src="Assets/Beach/b2.jpg" alt="Family Groups" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Beach Photography</div>
-                                <div class="slide-description">Natural outdoor beach pictures in beautiful locations</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Beach/b2.jpg" alt="Newborn Sessions" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Beach Photography</div>
-                                <div class="slide-description">Natural outdoor beach pictures in beautiful locations</div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <img src="Assets/Beach/b3.jpg" alt="Outdoor Sessions" class="slide-image">
-                            <div class="slide-overlay">
-                                <div class="slide-title">Beach Photography</div>
-                                <div class="slide-description">Natural outdoor beach pictures in beautiful locations</div>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="slider-nav prev" onclick="changeSlide('family-slider', -1)"><i class="fas fa-chevron-left"></i></button>
-                    <button class="slider-nav next" onclick="changeSlide('family-slider', 1)"><i class="fas fa-chevron-right"></i></button>
-                </div>
-                
-                <div class="slider-dots" id="family-dots"></div>
-                
-                <div class="service-details">
-                    <div class="service-features">
-                        <div class="feature">
-                            <div class="feature-icon">
-                                <img src="https://images.unsplash.com/photo-1516585427167-9f4af9627e6c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="All Ages Welcome">
-                            </div>
-                            <h3>All Ages Welcome</h3>
-                            <p>Specializing in photography for families with children of all ages</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon">
-                                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Multiple Setups">
-                            </div>
-                            <h3>Multiple Setups</h3>
-                            <p>Various poses and arrangements to capture everyone perfectly</p>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon">
-                                <img src="https://images.unsplash.com/photo-1517840545241-b491010a8af4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Print Options">
-                            </div>
-                            <h3>Print Options</h3>
-                            <p>High-quality prints and canvas options available</p>
-                        </div>
-                    </div>
-                    <button class="cta-button book-service-btn" onclick="openBookingModal('Family Portraits')">Book Family Session</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- ABOUT PAGE -->
     <div id="about" class="page">
-        <div class="about-container">
-            <div class="about-hero">
-                <h1 class="page-title">About Fexxie Pictures</h1>
-                <p class="page-subtitle">Passionate about capturing life's most precious moments through the lens of creativity and professionalism.</p>
+        <section class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                    About Us
+                </div>
+                <br>
+                <br>
+                <h1 class="section-title">Our Story</h1>
+                <p class="section-subtitle">Passionate about capturing life's most precious moments through the lens of creativity and professionalism</p>
             </div>
 
-            <div class="about-content">
+            <div class="about-grid">
                 <div class="about-text">
-                    <h2>Our Story</h2>
+                    <h2>Capturing Moments, Creating Memories</h2>
                     <p>With years of experience in professional photography, Fexxie Pictures has been capturing life's most precious moments with artistic flair and technical excellence. Our passion for storytelling through images drives us to deliver exceptional results for every client.</p>
+                    
                     <p>From intimate family portraits to grand wedding celebrations, from high-energy sports events to corporate functions, we bring creativity, professionalism, and attention to detail to every shoot.</p>
+                    
                     <p>Our commitment is to not just take photographs, but to create visual stories that you'll treasure forever.</p>
+                    
+                    <a href="#" class="btn btn-primary" onclick="showPage('contact')">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        Get In Touch
+                    </a>
                 </div>
-               <div class="about-image">
-    <img src="assets/about.jpg" alt="About our company">
+                <div class="about-image">
+                    <div class="about-image-container">
+<div class="about-image">
+    <img src="Assets/About.jpg" alt="About Fexxie Pictures">
 </div>
-<style>
-    .about-image img {
-        width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    }
-</style>
-            </div>
-
-            <div class="stats-grid">
-                <div class="stat">
-                    <div class="stat-number">500+</div>
-                    <div class="stat-label">Happy Clients</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">1000+</div>
-                    <div class="stat-label">Events Covered</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">50+</div>
-                    <div class="stat-label">Weddings Shot</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">5+</div>
-                    <div class="stat-label">Years Experience</div>
+                    </div>
                 </div>
             </div>
 
-            <div class="about-content">
-                <div class="about-image"><i class="fas fa-award"></i></div>
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="1000">0</div>
+                        <div class="stat-label">Events Covered</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="150">0</div>
+                        <div class="stat-label">Weddings Shot</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="5">0</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-grid" style="margin-top: 4rem;">
+                <div class="about-image">
+                    <div class="about-image">
+    <img src="Assets/General/g3.jpg" alt="About Fexxie Pictures">
+</div>
+                </div>
                 <div class="about-text">
                     <h2>Our Mission</h2>
                     <p>To capture and preserve life's most meaningful moments through exceptional photography that tells your unique story. We believe every moment deserves to be remembered beautifully.</p>
+                    
                     <p>Our approach combines technical expertise with creative vision, ensuring that every photograph we create is not just an image, but a lasting memory that brings joy for years to come.</p>
+                    
                     <p>We're committed to providing personalized service, understanding your vision, and delivering results that exceed your expectations.</p>
+                    
+                    <a href="#" class="btn btn-outline" onclick="showPage('services')">
+                        <i class="fas fa-eye" aria-hidden="true"></i>
+                        View Our Work
+                    </a>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
 
     <!-- CONTACT PAGE -->
     <div id="contact" class="page">
-        <div class="contact-container">
-            <h1 class="page-title">Get In Touch</h1>
-            <p class="page-subtitle">Ready to capture your special moments? Let's discuss your photography needs.</p>
-            
-            <div class="contact-content">
+        <section class="container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    Contact Us
+                </div>
+                <br>
+                <br>
+                <h1 class="section-title">Get In Touch</h1>
+                <p class="section-subtitle">Ready to capture your special moments? Let's discuss your photography needs</p>
+            </div>
+
+            <div class="contact-grid">
                 <div class="contact-info">
-                    <h3>Contact Information</h3>
+                    <h3 style="color: var(--accent-gold); margin-bottom: 2rem; font-size: 2rem;">Contact Information</h3>
+                    
                     <div class="contact-item">
-                        <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
                         <div>
-                            <strong>Email</strong><br>
-                            info@fexxiepictures.com
+                            <strong style="color: var(--accent-gold);">Email</strong><br>
+                            <span style="color: var(--text-gray);">fexxiepictures@gmail.com</span>
                         </div>
                     </div>
+
                     <div class="contact-item">
-                        <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
                         <div>
-                            <strong>Phone</strong><br>
-                            +254 xxx xxx xxx
+                            <strong style="color: var(--accent-gold);">Phone</strong><br>
+                            <span style="color: var(--text-gray);"> +254 790 225 424</span>
                         </div>
                     </div>
+
                     <div class="contact-item">
-                        <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
                         <div>
-                            <strong>Location</strong><br>
-                            Nairobi, Kenya
+                            <strong style="color: var(--accent-gold);">Location</strong><br>
+                            <span style="color: var(--text-gray);">Mombasa, Kenya</span>
                         </div>
                     </div>
+
                     <div class="contact-item">
-                        <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
-                        <div>
-                            <strong>Business Hours</strong><br>
-                            Mon - Sat: 9AM - 7PM<br>
-                            Sunday: By Appointment
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
                         </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-item-icon"><i class="fas fa-comments"></i></div>
                         <div>
-                            <strong>Response Time</strong><br>
-                            Within 24 Hours
+                            <strong style="color: var(--accent-gold);">Business Hours</strong><br>
+                            <span style="color: var(--text-gray);">Sun - Fri: 9AM - 7PM<br>Saturday: By Appointment</span>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="contact-form">
-                    <h3>Send Us a Message</h3>
-                    <form onsubmit="submitContactForm(event)">
+                    <h3 style="color: var(--accent-gold); margin-bottom: 2rem; text-align: center;">Send Us a Message</h3>
+                    <form action="https://formspree.io/f/mwprkpyv" method="POST" onsubmit="submitContactForm(event)">
                         <div class="form-group">
                             <label for="name">Full Name *</label>
                             <input type="text" id="name" name="name" required>
@@ -517,130 +639,602 @@
                                 <option value="">Select a service</option>
                                 <option value="Wedding Photography">Wedding Photography</option>
                                 <option value="Family Portraits">Family Portraits</option>
-                                <option value="Sports Photography">Sports Photography</option>
-                                <option value="Event Photography">Event Photography</option>
+                                <option value="Beach Photography">Beach Photography</option>
+                                <option value="Conference & Event Photography">Conference & Event Photography</option>
                                 <option value="Portrait Sessions">Portrait Sessions</option>
-                                <option value="Commercial Photography">Commercial Photography</option>
+                                <option value="Real Estate Photography">Real Estate Photography</option>
+                                <option value="Sports Photography">Sports Photography</option>
+                                <option value="Studio Photography">Studio Photography</option>
+                                <option value="General Event Coverage">General Event Coverage</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label for="message">Message *</label>
-                            <textarea id="message" name="message" placeholder="Tell us about your photography needs, preferred dates, location, or any specific requirements..." required></textarea>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell us about your photography needs, preferred dates, location, or any specific requirements..." required></textarea>
                         </div>
-                        <button type="submit" class="cta-button" style="width: 100%;">Send Message</button>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                            Send Message
+                        </button>
                     </form>
                 </div>
             </div>
+        </section>
+    </div>
+
+    <!-- Image Popup Modal -->
+    <div id="imagePopup" class="image-popup" role="dialog" aria-labelledby="popup-title" aria-modal="true">
+        <div class="popup-close" onclick="hideImagePopup()" aria-label="Close image popup">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </div>
+        <div class="popup-content">
+            <img id="popupImage" class="popup-image" src="" alt="Enlarged view" loading="lazy">
         </div>
     </div>
 
+    <!-- Booking Modal -->
+    
+
+    <!-- Footer -->
     <footer>
-        <div class="footer-content">
-            <div class="footer-logo">
-                <a href="#" class="logo" onclick="showPage('home')"><i class="fas fa-camera"></i> Fexxie Pictures</a>
-            </div>
-            
-            <div class="footer-section">
-                <h3>Quick Links</h3>
-                <ul class="footer-links">
-                    <li><a href="#" onclick="showPage('home')">Home</a></li>
-                    <li><a href="#" onclick="showPage('services')">Services</a></li>
-                    <li><a href="#" onclick="showPage('about')">About Us</a></li>
-                    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
-                    <li><a href="#">Portfolio</a></li>
-                    <li><a href="#">Testimonials</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-section">
-                <h3>Services</h3>
-                <ul class="footer-links">
-                    <li><a href="#">Wedding Photography</a></li>
-                    <li><a href="#">Family Portraits</a></li>
-                    <li><a href="#">Event Coverage</a></li>
-                    <li><a href="#">Commercial Photography</a></li>
-                    <li><a href="#">Portrait Sessions</a></li>
-                    <li><a href="#">Sports Photography</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-section">
-                <h3>Contact Info</h3>
-                <div class="footer-contact">
-                    <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
-                    <p><i class="fas fa-phone"></i> +254 xxx xxx xxx</p>
-                    <p><i class="fas fa-envelope"></i> info@fexxiepictures.com</p>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                          <a href="#" class="logo" onclick="showPage('home')">
+    <img src="Assets/logo.png" alt="Fexxie Pictures Logo" class="logo-img">
+</a>
+                    <br>
+                    <p>Capturing life's most precious moments with artistic excellence and professional expertise. Creating memories that last a lifetime through the art of photography.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/p/1aChqe6DMZ/" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/p/DLFXJ7AI0dZ/?igsh=MWw5ZHYwdTFvNWNwZg==" class="social-link" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://vm.tiktok.com/ZMAywdxAg/" class="social-link" aria-label="Twitter"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+                    </div>
                 </div>
                 
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('home')">Home</a></li>
+                        <li><a href="#" onclick="showPage('services')">Services</a></li>
+                        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('services')">Wedding Photography</a></li>
+                        <li><a href="#" onclick="showPage('services')">Family Portraits</a></li>
+                        <li><a href="#" onclick="showPage('services')">Beach Photography</a></li>
+                        <li><a href="#" onclick="showPage('services')">Event Coverage</a></li>
+                        <li><a href="#" onclick="showPage('services')">Studio Sessions</a></li>
+                        <li><a href="#" onclick="showPage('services')">Sports Photography</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div style="color: var(--text-gray);">
+                        <p style="margin-bottom: 1rem;"><i class="fas fa-map-marker-alt" style="color: var(--accent-gold); margin-right: 0.5rem;" aria-hidden="true"></i> Mombasa, Kenya</p>
+                        <p style="margin-bottom: 1rem;"><i class="fas fa-phone" style="color: var(--accent-gold); margin-right: 0.5rem;" aria-hidden="true"></i> +254 790 225 424</p>
+                        <p style="margin-bottom: 1rem;"><i class="fas fa-envelope" style="color: var(--accent-gold); margin-right: 0.5rem;" aria-hidden="true"></i> fexxiepictures@gmail.com</p>
+                        <p><i class="fas fa-clock" style="color: var(--accent-gold); margin-right: 0.5rem;" aria-hidden="true"></i> Sun - Fri: 9AM - 7PM</p>
+                    </div>
                 </div>
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; 2025 Fexxie Pictures. All rights reserved.</p>
-                <p>Designed and developed by <span class="developer">Worldways Web Developers</span></p>
+                 <p>&copy; <span id="currentYear"></span> Fexxie Pictures. All rights reserved.</p>
+            <p class="developer">Developed by <a href="https://www.worldwaysweb-developers.co.ke/" target="_blank">WorldWays Web-Developers</a></p>
             </div>
         </div>
-    </footer>
+        <script>
+  // Automatically set current year
+  document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
 
-    <!-- Booking Modal -->
-    <div id="bookingModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeBookingModal()">&times;</span>
-            <h2 id="modalTitle" style="color: var(--accent-gold); margin-bottom: 2rem; text-align: center;">Book Your Session</h2>
-            <form onsubmit="submitBooking(event)" id="bookingForm">
-                <div class="form-group">
-                    <label for="clientName">Full Name *</label>
-                    <input type="text" id="clientName" name="clientName" required>
+    </footer>
+    <div class="whatsapp-float" id="whatsappBtn">
+        <svg class="whatsapp-icon" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.051 3.488"/>
+        </svg>
+    </div>
+
+    <!-- Chat Window -->
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="header-content">
+                <div class="profile-pic">FP</div>
+                <div class="header-text">
+                    <h3>Fexxie Pictures</h3>
+                    <p>Capturing Life's Most Precious Moments.</p>
                 </div>
-                <div class="form-group">
-                    <label for="clientEmail">Email Address *</label>
-                    <input type="email" id="clientEmail" name="clientEmail" required>
-                </div>
-                <div class="form-group">
-                    <label for="clientPhone">Phone Number *</label>
-                    <input type="tel" id="clientPhone" name="clientPhone" required>
-                </div>
-                <div class="form-group">
-                    <label for="eventDate">Preferred Date *</label>
-                    <input type="date" id="eventDate" name="eventDate" required>
-                </div>
-                <div class="form-group">
-                    <label for="eventTime">Preferred Time *</label>
-                    <input type="time" id="eventTime" name="eventTime" required>
-                </div>
-                <div class="form-group">
-                    <label for="location">Location *</label>
-                    <input type="text" id="location" name="location" placeholder="Where will the shoot take place?" required>
-                </div>
-                <div class="form-group">
-                    <label for="budget">Budget Range</label>
-                    <select id="budget" name="budget">
-                        <option value="">Select budget range</option>
-                        <option value="Under $300">Under $300</option>
-                        <option value="$300 - $500">$300 - $500</option>
-                        <option value="$500 - $800">$500 - $800</option>
-                        <option value="$800 - $1200">$800 - $1200</option>
-                        <option value="Above $1200">Above $1200</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="details">Additional Details</label>
-                    <textarea id="details" name="details" placeholder="Tell us more about your requirements, number of people, special requests, etc..."></textarea>
-                </div>
-                <input type="hidden" id="serviceType" name="serviceType">
-                <button type="submit" class="cta-button" style="width: 100%;">
-                    <span id="bookingButtonText">Submit Booking Request</span>
-                    <span id="bookingLoader" class="loading" style="display: none;"></span>
-                </button>
-            </form>
+            </div>
+            <button class="close-btn" id="closeBtn">×</button>
+        </div>
+        
+        <div class="chat-body">
+            <div class="message">
+                <p><strong>Fexxie Pictures</strong></p>
+                <p>Hi there!</p>
+                <p>Welcome to Fexxie Pictures</p>
+                <p>How can we help you?</p>
+                <div class="message-time">Just now</div>
+            </div>
+        </div>
+        
+        <div class="chat-footer">
+            <button class="start-chat-btn" id="startChatBtn">
+                <svg class="whatsapp-icon" viewBox="0 0 24 24" style="width: 20px; height: 20px;">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.051 3.488"/>
+                </svg>
+                Start Chat
+            </button>
         </div>
     </div>
-    <script src="index.js"></script>
+
+    <script>
+        // Get elements
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const chatWindow = document.getElementById('chatWindow');
+        const closeBtn = document.getElementById('closeBtn');
+        const startChatBtn = document.getElementById('startChatBtn');
+
+        // Toggle chat window
+        whatsappBtn.addEventListener('click', function() {
+            chatWindow.classList.toggle('active');
+        });
+
+        // Close chat window
+        closeBtn.addEventListener('click', function() {
+            chatWindow.classList.remove('active');
+        });
+
+        // Start chat functionality
+        startChatBtn.addEventListener('click', function() {
+            // Replace with your WhatsApp number (include country code without +)
+            const phoneNumber = '+254790225424'; // Replace with actual number
+            const message = 'Hi Fexxie Pictures';
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // Close chat when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!chatWindow.contains(event.target) && !whatsappBtn.contains(event.target)) {
+                chatWindow.classList.remove('active');
+            }
+        });
+
+        // Prevent chat window from closing when clicking inside it
+        chatWindow.addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
+        // Global Variables
+        let currentPage = 'home';
+        let isAnimating = false;
+        let popupTimeout;
+
+        // Page Management
+        function showPage(pageId) {
+            if (isAnimating) return;
+            
+            isAnimating = true;
+            
+            // Update navigation
+            updateNavigation(pageId);
+            
+            // Hide current page
+            const currentPageEl = document.querySelector('.page.active');
+            if (currentPageEl) {
+                currentPageEl.style.opacity = '0';
+                currentPageEl.style.transform = 'translateY(-20px)';
+                
+                setTimeout(() => {
+                    currentPageEl.classList.remove('active');
+                    
+                    // Show new page
+                    const newPageEl = document.getElementById(pageId);
+                    newPageEl.classList.add('active');
+                    
+                    setTimeout(() => {
+                        newPageEl.style.opacity = '1';
+                        newPageEl.style.transform = 'translateY(0)';
+                        isAnimating = false;
+                        
+                        // Initialize page-specific features
+                        initPageFeatures(pageId);
+                    }, 50);
+                }, 300);
+            }
+            
+            currentPage = pageId;
+            closeMobileMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateNavigation(activePageId) {
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const linkText = link.textContent.toLowerCase();
+                if (linkText === activePageId || (activePageId === 'home' && linkText === 'home')) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function initPageFeatures(pageId) {
+            switch (pageId) {
+                case 'services':
+                    animateServiceCards();
+                    break;
+                case 'about':
+                    setTimeout(animateStats, 500);
+                    break;
+            }
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const mobileToggle = document.getElementById('mobileToggle');
+            
+            navLinks.classList.toggle('active');
+            mobileToggle.classList.toggle('active');
+            
+            // Prevent body scroll when menu is open
+            if (navLinks.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function closeMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const mobileToggle = document.getElementById('mobileToggle');
+            
+            navLinks.classList.remove('active');
+            mobileToggle.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Service Cards Animation
+        function animateServiceCards() {
+            const cards = document.querySelectorAll('.service-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                    card.classList.add('visible');
+                }, index * 100);
+            });
+        }
+
+        // Stats Animation
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target + '+';
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current) + '+';
+                    }
+                }, 20);
+            });
+        }
+
+        // Image Popup
+        function showImagePopup(imageSrc) {
+            const popup = document.getElementById('imagePopup');
+            const popupImage = document.getElementById('popupImage');
+            
+            popupImage.src = imageSrc;
+            popup.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Focus management for accessibility
+            popup.focus();
+        }
+
+        function hideImagePopup() {
+            const popup = document.getElementById('imagePopup');
+            popup.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Booking Modal
+        function openBookingModal(serviceType) {
+            const modal = document.getElementById('bookingModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const serviceTypeInput = document.getElementById('serviceType');
+            
+            modalTitle.textContent = `Book ${serviceType}`;
+            serviceTypeInput.value = serviceType;
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('eventDate').min = today;
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Focus management
+            modal.querySelector('input[type="text"]').focus();
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            document.getElementById('bookingForm').reset();
+        }
+
+        // Form Handlers
+        function submitContactForm(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const contactData = Object.fromEntries(formData.entries());
+            
+            // Show loading state
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call (replace with actual Formspree submission)
+            setTimeout(() => {
+                showNotification(`Thank you ${contactData.name}! Your message has been sent successfully. We'll get back to you within 24 hours.`, 'success');
+                form.reset();
+                
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 1500);
+        }
+
+        function submitBooking(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const bookingData = Object.fromEntries(formData.entries());
+            
+            // Show loading state
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                showNotification(`Thank you ${bookingData.clientName}! Your booking request for ${bookingData.serviceType} has been submitted successfully. We'll contact you within 24 hours to confirm your session.`, 'success');
+                closeBookingModal();
+                
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        }
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}" aria-hidden="true"></i>
+                    <span>${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()" aria-label="Close notification">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Form Validation
+        function setupFormValidation() {
+            // Email validation
+            document.querySelectorAll('input[type="email"]').forEach(input => {
+                input.addEventListener('blur', function() {
+                    const email = this.value;
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    
+                    if (email && !emailRegex.test(email)) {
+                        this.style.borderColor = '#ff4444';
+                        this.setAttribute('aria-invalid', 'true');
+                    } else {
+                        this.style.borderColor = 'var(--glass-border)';
+                        this.removeAttribute('aria-invalid');
+                    }
+                });
+            });
+
+            // Kenya phone number formatting
+            document.querySelectorAll('input[type="tel"]').forEach(input => {
+                input.addEventListener('input', function() {
+                    let value = this.value.replace(/\D/g, '');
+                    if (value.length > 0) {
+                        if (value.startsWith('254')) {
+                            value = '+' + value;
+                        } else if (value.startsWith('0')) {
+                            value = '+254' + value.substring(1);
+                        } else if (!value.startsWith('+')) {
+                            value = '+254' + value;
+                        }
+                    }
+                    this.value = value;
+                });
+            });
+        }
+
+        // Header Scroll Effects
+        function setupScrollEffects() {
+            let lastScrollTop = 0;
+            const header = document.getElementById('header');
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                // Background opacity
+                if (scrollTop > 100) {
+                    header.style.background = 'rgba(10, 10, 10, 0.95)';
+                    header.style.backdropFilter = 'blur(25px)';
+                } else {
+                    header.style.background = 'rgba(10, 10, 10, 0.9)';
+                    header.style.backdropFilter = 'blur(20px)';
+                }
+                
+                // Hide/show header on scroll (only on mobile)
+                if (window.innerWidth <= 768) {
+                    if (scrollTop > lastScrollTop && scrollTop > 200) {
+                        header.style.transform = 'translateY(-100%)';
+                    } else {
+                        header.style.transform = 'translateY(0)';
+                    }
+                }
+                
+                lastScrollTop = scrollTop;
+            });
+        }
+
+        // Intersection Observer for Animations
+        function setupIntersectionObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observe elements that should animate on scroll
+            const animatedElements = document.querySelectorAll('.service-card, .about-grid, .stats-section, .contact-grid');
+            animatedElements.forEach(el => observer.observe(el));
+        }
+
+        // Event Listeners
+        function setupEventListeners() {
+            // Modal close on outside click
+            window.addEventListener('click', function(event) {
+                const bookingModal = document.getElementById('bookingModal');
+                const imagePopup = document.getElementById('imagePopup');
+                
+                if (event.target === bookingModal) {
+                    closeBookingModal();
+                }
+                if (event.target === imagePopup) {
+                    hideImagePopup();
+                }
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    hideImagePopup();
+                    closeBookingModal();
+                    closeMobileMenu();
+                }
+                
+                // Prevent form submission on enter in non-textarea fields
+                if (event.key === 'Enter' && event.target.type !== 'submit' && event.target.tagName !== 'TEXTAREA') {
+                    event.preventDefault();
+                }
+            });
+
+            // Service card hover effects
+            document.querySelectorAll('.service-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    if (window.innerWidth > 768) {
+                        this.style.transform = 'translateY(-15px) scale(1.03)';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        }
+
+        // Initialize Application
+        function init() {
+            // Hide loading screen
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }, 1000);
+
+            // Setup all functionality
+            setupFormValidation();
+            setupScrollEffects();
+            setupIntersectionObserver();
+            setupEventListeners();
+            
+            // Initial animations
+            setTimeout(() => {
+                initPageFeatures(currentPage);
+            }, 1500);
+
+            // Performance optimization
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js').catch(console.error);
+            }
+        }
+
+        // DOM Content Loaded
+        document.addEventListener('DOMContentLoaded', init);
+
+        // Performance optimization - lazy loading
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        img.classList.remove('lazy');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+    </script>
 </body>
 </html>
